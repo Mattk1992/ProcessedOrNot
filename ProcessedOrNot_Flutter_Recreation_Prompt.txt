@@ -1,0 +1,385 @@
+
+# ProcessedOrNot Scanner - Flutter Mobile App Recreation Prompt
+
+## Project Overview
+Create a comprehensive Flutter mobile application that recreates all the functionality of the ProcessedOrNot Scanner web application. This app should provide AI-powered food analysis, barcode scanning, multi-database integration, and comprehensive nutrition insights in a native mobile experience.
+
+## Core Application Features
+
+### 1. Authentication System
+- User registration and login with email/password
+- Secure password hashing and session management
+- Guest mode for basic functionality without registration
+- Password reset functionality
+- User profile management with preferences
+
+### 2. Barcode Scanning & Product Analysis
+- Real-time camera barcode scanning using device camera
+- Support for multiple barcode formats: EAN-8, UPC-A, EAN-13, ITF-14
+- Manual barcode entry with intelligent format detection
+- Product lookup using cascading database system
+- Processing level analysis (0-10 scale) with AI-powered explanations
+- Comprehensive nutritional information display
+
+### 3. AI-Powered Features
+- NutriBot: Interactive AI nutritionist chatbot
+- OpenAI GPT-4o integration for ingredient analysis
+- Multi-language AI responses (English, Spanish, French, German, Chinese, Japanese, Dutch)
+- Voice transcription for hands-free product search
+- AI-generated fun facts about food products
+- Personalized nutrition recommendations
+
+### 4. Database Integration
+- Primary integration with OpenFoodFacts API
+- Secondary databases including:
+  - USDA FoodData Central
+  - Health Canada Food Database
+  - Australian Food Composition Database
+  - European Food Safety Authority (EFSA)
+  - Netherlands RIVM/NEVO database
+  - German food composition data
+- Smart cascading lookup system for maximum product coverage
+- Offline caching for previously searched products
+
+### 5. Search & Discovery
+- Text-based product search functionality
+- Voice search with speech-to-text conversion
+- Search history tracking and management
+- Advanced filtering options (dietary restrictions, allergens, processing levels)
+- Search result sorting and categorization
+
+### 6. User Experience Features
+- Dark/light theme support with system preference detection
+- Multi-language interface supporting 7 languages
+- Tutorial overlay system for first-time users
+- Smooth animations and transitions
+- Responsive design for different screen sizes
+- Offline functionality for core features
+
+### 7. Nutrition & Health Features
+- Detailed nutritional breakdowns with macros and micros
+- Processing level classification (minimally to ultra-processed)
+- Glycemic index and load calculations
+- Ingredient categorization and analysis
+- Health recommendations based on user profile
+- Allergen and dietary restriction warnings
+
+### 8. Data Management
+- User preferences and dietary restrictions storage
+- Search history with privacy controls
+- Favorite products and recipes saving
+- Export functionality for user data
+- Data synchronization across devices
+
+## Technical Architecture Requirements
+
+### Flutter Framework Structure
+```
+lib/
+├── main.dart
+├── app/
+│   ├── app.dart
+│   ├── routes/
+│   └── themes/
+├── core/
+│   ├── constants/
+│   ├── utils/
+│   ├── services/
+│   └── models/
+├── features/
+│   ├── auth/
+│   ├── scanning/
+│   ├── search/
+│   ├── analysis/
+│   ├── chat/
+│   └── profile/
+├── shared/
+│   ├── widgets/
+│   ├── components/
+│   └── extensions/
+└── data/
+    ├── repositories/
+    ├── datasources/
+    └── models/
+```
+
+### Core Dependencies
+- **Camera**: camera, qr_code_scanner for barcode scanning
+- **Network**: http, dio for API communications
+- **State Management**: provider, riverpod, or bloc
+- **Database**: sqflite for local storage
+- **UI**: flutter_screenutil for responsive design
+- **Speech**: speech_to_text for voice search
+- **Permissions**: permission_handler
+- **Internationalization**: flutter_localizations, intl
+- **Animations**: flutter_animate, lottie
+
+### API Integration
+- Base URL: Current ProcessedOrNot Scanner API endpoints
+- Authentication: JWT token-based authentication
+- Product Lookup: GET /api/product-lookup/:barcode
+- Text Search: GET /api/text-search
+- NutriBot Chat: POST /api/nutribot
+- Voice Transcription: POST /api/voice-transcription
+- User Management: /api/auth/* endpoints
+
+### Data Models
+```dart
+class Product {
+  String? barcode;
+  String? name;
+  String? brand;
+  Map<String, dynamic>? nutritionFacts;
+  int? processingScore;
+  String? processingExplanation;
+  List<String>? ingredients;
+  Map<String, dynamic>? allergens;
+  String? imageUrl;
+  String? dataSource;
+}
+
+class User {
+  int? id;
+  String? email;
+  String? username;
+  Map<String, dynamic>? preferences;
+  List<String>? dietaryRestrictions;
+  List<String>? allergies;
+}
+
+class ChatMessage {
+  String content;
+  bool isUser;
+  DateTime timestamp;
+  String? language;
+}
+```
+
+## Screen & Navigation Structure
+
+### 1. Splash Screen
+- App logo and branding
+- Loading animation
+- Initial app setup and authentication check
+
+### 2. Home Screen
+- Quick scan button (prominent camera access)
+- Recent searches grid
+- Featured products carousel
+- Quick access to major features
+- Statistics dashboard (scans, favorites, etc.)
+
+### 3. Scanner Screen
+- Full-screen camera view with scanning overlay
+- Real-time barcode detection feedback
+- Manual barcode entry option
+- Scanning history access
+- Camera controls (flash, focus)
+
+### 4. Product Analysis Screen
+- Product image and basic information
+- Processing score with visual indicator (0-10 scale)
+- Detailed nutritional breakdown
+- Ingredient list with highlighting
+- AI explanation of processing level
+- Action buttons (save, share, chat about product)
+
+### 5. Search Screen
+- Text search input with voice button
+- Search filters and sorting options
+- Search results list with preview cards
+- Recent searches quick access
+- Advanced search options
+
+### 6. NutriBot Chat Screen
+- Chat interface with message bubbles
+- Voice input button for questions
+- Product context integration
+- Language selection
+- Chat history management
+
+### 7. Profile Screen
+- User information display
+- Dietary preferences management
+- Allergen settings
+- Language and theme preferences
+- Search history and statistics
+
+### 8. Settings Screen
+- Camera permissions and settings
+- Notification preferences
+- Privacy controls
+- Data export options
+- About and help sections
+
+### 9. Authentication Screens
+- Login screen with email/password
+- Registration form with validation
+- Password reset functionality
+- Guest mode access
+
+## Design System & UI/UX
+
+### Color Scheme
+- Primary: #3B82F6 (Blue)
+- Secondary: #8B5CF6 (Purple)
+- Success: #10B981 (Green)
+- Warning: #F59E0B (Orange)
+- Error: #EF4444 (Red)
+- Background: #FFFFFF / #1F2937 (Light/Dark)
+- Surface: #F9FAFB / #374151 (Light/Dark)
+
+### Typography
+- Headers: Bold, size 24-32sp
+- Body: Regular, size 16sp
+- Caption: Light, size 14sp
+- Button: Medium, size 16sp
+
+### Components
+- Custom barcode scanner overlay
+- Processing score circular indicator
+- Nutrition facts card component
+- Chat message bubbles with animations
+- Product card with image and key info
+- Search filter chips
+- Voice recording animation
+
+## Security & Privacy
+
+### Data Protection
+- AES-256 encryption for sensitive user data
+- Secure API token storage using flutter_secure_storage
+- HTTPS-only network communications
+- Biometric authentication option (fingerprint/face)
+
+### Privacy Features
+- Optional anonymous usage mode
+- Search history privacy controls
+- Data export and deletion options
+- Clear privacy policy integration
+- GDPR compliance features
+
+## Performance Optimization
+
+### Caching Strategy
+- Product data caching with sqflite
+- Image caching for product photos
+- API response caching with expiration
+- Offline mode for previously viewed products
+
+### Memory Management
+- Efficient image loading and disposal
+- Camera resource management
+- Lazy loading for large lists
+- Background processing for AI analysis
+
+## Testing Requirements
+
+### Unit Tests
+- API service testing
+- Data model validation
+- Business logic verification
+- Utility function testing
+
+### Integration Tests
+- Camera scanning workflow
+- API integration testing
+- Database operations
+- Authentication flow
+
+### Widget Tests
+- UI component testing
+- User interaction simulation
+- Accessibility testing
+- Different screen size testing
+
+## Deployment Configuration
+
+### Android Setup
+- Minimum SDK: 21 (Android 5.0)
+- Target SDK: 34 (Android 14)
+- Camera permissions in AndroidManifest.xml
+- Internet permissions
+- ProGuard configuration for release builds
+
+### iOS Setup
+- Minimum iOS version: 12.0
+- Camera usage description in Info.plist
+- App Transport Security configuration
+- App Store Connect configuration
+
+## Quality Assurance
+
+### Code Standards
+- Dart analysis with strict lint rules
+- Code formatting with dartfmt
+- Documentation for all public APIs
+- Clean architecture principles
+
+### Accessibility
+- Screen reader support
+- High contrast mode compatibility
+- Large text support
+- Voice control integration
+
+## Additional Features
+
+### Advanced Analytics
+- User behavior tracking (privacy-compliant)
+- Popular product insights
+- Search trend analysis
+- Performance monitoring
+
+### Social Features
+- Product review and rating system
+- Recipe sharing capabilities
+- Community recommendations
+- Social media integration
+
+### Monetization (Optional)
+- Premium features subscription
+- Ad-free experience option
+- Advanced AI analysis features
+- Bulk scanning capabilities
+
+## Development Timeline Estimate
+
+### Phase 1 (4-6 weeks): Core Foundation
+- Project setup and architecture
+- Authentication system
+- Basic UI components and navigation
+- Camera integration and barcode scanning
+
+### Phase 2 (4-6 weeks): Product Analysis
+- API integration and data models
+- Product analysis screen
+- AI processing score implementation
+- Basic search functionality
+
+### Phase 3 (3-4 weeks): Advanced Features
+- NutriBot chat integration
+- Voice search implementation
+- Multi-language support
+- Offline caching
+
+### Phase 4 (2-3 weeks): Polish & Testing
+- UI/UX refinements
+- Performance optimization
+- Testing and bug fixes
+- App store preparation
+
+## Success Metrics
+
+### Technical KPIs
+- App startup time < 3 seconds
+- Barcode scan success rate > 95%
+- API response time < 2 seconds
+- Crash rate < 1%
+
+### User Experience KPIs
+- User retention rate > 70%
+- Average session duration > 3 minutes
+- Feature adoption rate > 60%
+- App store rating > 4.5 stars
+
+This comprehensive Flutter app should provide all the functionality of the web application with native mobile performance and user experience optimizations. The architecture supports scalability and maintainability while ensuring security and privacy compliance.
