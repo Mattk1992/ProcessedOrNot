@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The application uses the Firebase Admin SDK exclusively. Never expose
+    // application records or sessions to direct browser/mobile SDK access.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

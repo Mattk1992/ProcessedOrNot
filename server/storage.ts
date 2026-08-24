@@ -104,6 +104,7 @@ import {
   type Recipe,
   type InsertRecipe
 } from "@shared/schema";
+import { FirestoreStorage } from "./firestore-storage";
 import { db } from "./db";
 import { eq, desc, sql, or, and, isNull, isNotNull } from "drizzle-orm";
 import { hashPassword, verifyPassword, generateEmailVerificationToken, generatePasswordResetToken, sanitizeUser, generateSearchId } from "./lib/auth";
@@ -3866,4 +3867,9 @@ export class DatabaseStorage implements IStorage {
   }
 }
 
-export const storage = new DatabaseStorage();
+/**
+ * Application data is served from Firestore. PostgreSQL remains configured in
+ * this repository exclusively as the source for the one-way migration and as
+ * a rollback option; it is no longer used for request handling.
+ */
+export const storage: IStorage = new FirestoreStorage();

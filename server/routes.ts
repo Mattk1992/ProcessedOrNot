@@ -32,8 +32,7 @@ import {
 } from "@shared/schema";
 import { generatePasswordResetToken, sendPasswordResetEmail, sendEmailVerification, sanitizeUser, generateSearchId } from "./lib/auth";
 import session from "express-session";
-import pgSession from "connect-pg-simple";
-import { pool } from "./db";
+import { FirestoreSessionStore } from "./firestore-session-store";
 import { z } from "zod";
 import { fetchProductFromOpenFoodFacts } from "./lib/openfoodfacts";
 import { fetchProductFromUSDA } from "./lib/usda";
@@ -69,16 +68,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.sendFile('ads.txt', { root: '.' });
   });
 
-  // Initialize PostgreSQL session store
-  const PgSession = pgSession(session);
-
-  // Configure basic session middleware
+  // Persist sessions beside application data in Firestore. Active PostgreSQL
+  // sessions are not trusted across the storage cutover; users may sign in
+  // again after the migration.
   app.use(session({
-    store: new PgSession({
-      pool: pool,
-      tableName: 'session',
-      createTableIfMissing: true,
-    }),
+    store: new FirestoreSessionStore(),
     secret: process.env.SESSION_SECRET || 'secure-session-key-change-in-production-2024',
     resave: false,
     saveUninitialized: false,
