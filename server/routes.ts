@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import multer from "multer";
-import { storage } from "./storage";
+import { storage } from "./runtime-storage";
 import { transcribeAudio, isVoiceTranscriptionAvailable } from "./lib/voice-transcription";
 import { smartProductLookup, cascadingProductLookup } from "./lib/product-lookup";
 import { analyzeIngredients, analyzeGlycemicIndex, analyzeProductionProcess, analyzeCarbonFootprint, getUserAIProvider } from "./lib/openai";
@@ -71,9 +71,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Persist sessions beside application data in Firestore. Active PostgreSQL
   // sessions are not trusted across the storage cutover; users may sign in
   // again after the migration.
+  const sessionSecret = process.env.SESSION_SECRET;
+  if (!sessionSecret) {
+    throw new Error("SESSION_SECRET must be configured before starting the application.");
+  }
+
   app.use(session({
     store: new FirestoreSessionStore(),
-    secret: process.env.SESSION_SECRET || 'secure-session-key-change-in-production-2024',
+    secret: sessionSecret,
     resave: false,
     saveUninitialized: false,
   }));
@@ -4400,17 +4405,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const entryId = parseInt(req.params.id);
 
       // Verify the entry belongs to the user
+      const requestedSource = typeof req.body?.sourceCollection === "string"
+        ? req.body.sourceCollection
+        : typeof req.query.sourceCollection === "string" ? req.query.sourceCollection : undefined;
+      if (requestedSource && !["weight_entries", "user_weight_entries"].includes(requestedSource)) {
+        return res.status(400).json({ message: "Invalid weight entry sourceCollection" });
+      }
       const existingEntry = await storage.getWeightEntriesByUser(userId);
-      const entryToUpdate = existingEntry.find(entry => entry.id === entryId);
+      const matches = existingEntry.filter((entry: any) =>
+        entry.id === entryId && (!requestedSource || entry.sourceCollection === requestedSource)
+      );
 
-      if (!entryToUpdate) {
+      if (matches.length === 0) {
         return res.status(404).json({ message: "Weight entry not found or unauthorized" });
       }
+      if (matches.length > 1) {
+        return res.status(400).json({ message: "Weight entry ID is ambiguous; include sourceCollection" });
+      }
+      const entryToUpdate = matches[0] as any;
 
       const { insertUserWeightEntrySchema } = await import("@shared/schema");
-      const validatedData = insertUserWeightEntrySchema.partial().parse(req.body);
+      const { sourceCollection: _sourceCollection, ...updateBody } = req.body;
+      const validatedData = insertUserWeightEntrySchema.partial().parse(updateBody);
 
-      const updatedEntry = await storage.updateWeightEntry(entryId, validatedData);
+      const updatedEntry = await storage.updateWeightEntry(entryId, validatedData, entryToUpdate.sourceCollection);
 
       if (!updatedEntry) {
         return res.status(404).json({ message: "Weight entry not found" });
@@ -4438,7 +4456,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.session.userId!;
       const entryId = parseInt(req.params.id);
 
-      const success = await storage.deleteWeightEntry(entryId, userId);
+      const requestedSource = typeof req.query.sourceCollection === "string"
+        ? req.query.sourceCollection
+        : typeof req.body?.sourceCollection === "string" ? req.body.sourceCollection : undefined;
+      if (requestedSource && !["weight_entries", "user_weight_entries"].includes(requestedSource)) {
+        return res.status(400).json({ message: "Invalid weight entry sourceCollection" });
+      }
+      const entries = await storage.getWeightEntriesByUser(userId);
+      const matches = entries.filter((entry: any) =>
+        entry.id === entryId && (!requestedSource || entry.sourceCollection === requestedSource)
+      );
+      if (matches.length === 0) {
+        return res.status(404).json({ message: "Weight entry not found or unauthorized" });
+      }
+      if (matches.length > 1) {
+        return res.status(400).json({ message: "Weight entry ID is ambiguous; include sourceCollection" });
+      }
+
+      const success = await storage.deleteWeightEntry(entryId, userId, (matches[0] as any).sourceCollection);
 
       if (!success) {
         return res.status(404).json({ message: "Weight entry not found or unauthorized" });

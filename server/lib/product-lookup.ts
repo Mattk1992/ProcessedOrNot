@@ -24,7 +24,7 @@ import { fetchProductFromAPINinjas } from "./api-ninjas";
 import { fetchProductFromLeda } from "./leda";
 import { analyzeIngredients, analyzeGlycemicIndex, analyzeProductionProcess, getUserAIProvider, generateMissingIngredients } from "./openai";
 import { isBarcode, searchProductByText } from "./text-search";
-import { storage } from "../storage";
+import { storage } from "../runtime-storage";
 import { InsertFoodDatabaseApiHistory } from "@shared/schema";
 import { v4 as uuidv4 } from 'uuid';
 

@@ -104,7 +104,6 @@ import {
   type Recipe,
   type InsertRecipe
 } from "@shared/schema";
-import { FirestoreStorage } from "./firestore-storage";
 import { db } from "./db";
 import { eq, desc, sql, or, and, isNull, isNotNull } from "drizzle-orm";
 import { hashPassword, verifyPassword, generateEmailVerificationToken, generatePasswordResetToken, sanitizeUser, generateSearchId } from "./lib/auth";
@@ -113,6 +112,8 @@ import { encryptPII, decryptPII, encryptEmail, decryptEmail, hashForSearch, encr
 export interface IStorage {
   // User authentication methods
   getUserById(id: number): Promise<User | undefined>;
+  // Legacy route alias retained for compatibility.
+  getUser(id: number): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   getUserByEmail(email: string): Promise<User | undefined>;
   getUserByUsernameOrEmail(usernameOrEmail: string): Promise<User | undefined>;
@@ -310,6 +311,16 @@ export interface IStorage {
     averageProcessingScore: number;
     entriesCount: number;
   }>;
+  getDailyNutritionStats(userId: number, date: string): Promise<{
+    totalCalories: number;
+    totalFat: number;
+    totalCarbs: number;
+    totalProteins: number;
+    totalSalt: number;
+    totalFiber: number;
+    entriesCount: number;
+    averageProcessingScore: number;
+  }>;
 
   // Product Database Management methods
   getAllProductDatabases(): Promise<ProductDatabase[]>;
@@ -392,11 +403,19 @@ export interface IStorage {
   // Calendar Entries methods
   createCalendarEntry(entry: InsertCalendarEntry): Promise<CalendarEntry>;
   getCalendarEntriesByUser(userId: number): Promise<CalendarEntry[]>;
+  getCalendarEntries(userId: number): Promise<CalendarEntry[]>;
   getCalendarEntriesByUserAndDateRange(userId: number, startDate: string, endDate: string): Promise<CalendarEntry[]>;
   getCalendarEntryById(id: number): Promise<CalendarEntry | undefined>;
   updateCalendarEntry(id: number, updates: Partial<InsertCalendarEntry>): Promise<CalendarEntry | undefined>;
   deleteCalendarEntry(id: number, userId?: number): Promise<boolean>;
   getActiveCalendarEntries(userId: number): Promise<CalendarEntry[]>;
+
+  // Schedule Generation History methods
+  createScheduleGenHistory(data: InsertScheduleGenHistory): Promise<ScheduleGenHistory>;
+
+  // AI Configuration methods
+  getOrCreateAiConfiguration(): Promise<AiConfiguration>;
+  updateAiConfiguration(updates: Partial<InsertAiConfiguration>, updatedBy?: number): Promise<AiConfiguration | undefined>;
 
   // User Meal Times methods
   getUserMealTimes(userId: number): Promise<UserMealTimes | undefined>;
@@ -417,8 +436,8 @@ export interface IStorage {
 
   // User Weight Entry methods
   getLatestWeightEntry(userId: number): Promise<UserWeightEntry | undefined>;
-  updateWeightEntry(id: number, updates: Partial<InsertUserWeightEntry>): Promise<UserWeightEntry | undefined>;
-  deleteWeightEntry(id: number, userId: number): Promise<boolean>;
+  updateWeightEntry(id: number, updates: Partial<InsertUserWeightEntry>, sourceCollection?: string): Promise<UserWeightEntry | undefined>;
+  deleteWeightEntry(id: number, userId: number, sourceCollection?: string): Promise<boolean>;
   updateUserCurrentWeight(userId: number, weight: number): Promise<boolean>;
 
   // Recipe Search History methods
@@ -427,6 +446,9 @@ export interface IStorage {
   getRecipeSearchHistoryById(id: number): Promise<RecipeSearchHistory | undefined>;
   deleteRecipeSearchHistory(id: number, userId?: number): Promise<boolean>;
   getRecentRecipeSearchHistory(userId: number, limit: number): Promise<RecipeSearchHistory[]>;
+
+  // Recipe cache methods used by the recipe search routes.
+  saveRecipeToDatabase(recipeData: InsertRecipe): Promise<Recipe>;
 
   // Saved Recipes methods
   saveRecipe(savedRecipe: InsertSavedRecipe): Promise<SavedRecipe>;
@@ -2970,6 +2992,10 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(calendarEntries.startDate));
   }
 
+  async getCalendarEntries(userId: number): Promise<CalendarEntry[]> {
+    return this.getCalendarEntriesByUser(userId);
+  }
+
   async getCalendarEntriesByUserAndDateRange(userId: number, startDate: string, endDate: string): Promise<CalendarEntry[]> {
     return db
       .select()
@@ -3440,7 +3466,7 @@ export class DatabaseStorage implements IStorage {
     return entry || undefined;
   }
 
-  async updateWeightEntry(id: number, updates: Partial<InsertUserWeightEntry>): Promise<UserWeightEntry | undefined> {
+  async updateWeightEntry(id: number, updates: Partial<InsertUserWeightEntry>, _sourceCollection?: string): Promise<UserWeightEntry | undefined> {
     const updateData = {
       ...updates,
       updatedAt: new Date()
@@ -3454,7 +3480,7 @@ export class DatabaseStorage implements IStorage {
     return updated || undefined;
   }
 
-  async deleteWeightEntry(id: number, userId: number): Promise<boolean> {
+  async deleteWeightEntry(id: number, userId: number, _sourceCollection?: string): Promise<boolean> {
     const result = await db
       .delete(userWeightEntries)
       .where(and(
@@ -3868,8 +3894,8 @@ export class DatabaseStorage implements IStorage {
 }
 
 /**
- * Application data is served from Firestore. PostgreSQL remains configured in
- * this repository exclusively as the source for the one-way migration and as
- * a rollback option; it is no longer used for request handling.
+ * PostgreSQL-only storage retained for migration and rollback utilities. The
+ * application request path imports `runtime-storage.ts`, which has no
+ * PostgreSQL dependency.
  */
-export const storage: IStorage = new FirestoreStorage();
+export const storage: IStorage = new DatabaseStorage();

@@ -1,6 +1,6 @@
 import OpenAI from "openai";
 import { UserOnboarding } from "@shared/schema";
-import { storage } from '../storage';
+import { storage } from '../runtime-storage';
 import { cascadingRecipeSearch } from './recipe-lookup';
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });

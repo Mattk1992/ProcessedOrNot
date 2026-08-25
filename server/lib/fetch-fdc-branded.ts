@@ -1,5 +1,5 @@
 import { InsertProduct } from "@shared/schema";
-import { storage } from "../storage";
+import { storage } from "../runtime-storage";
 
 /**
  * Fetches product from FoodData Central branded foods database by barcode

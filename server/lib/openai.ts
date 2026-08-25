@@ -2,7 +2,7 @@ import OpenAI from "openai";
 import Anthropic from '@anthropic-ai/sdk';
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { ProcessingAnalysis, GlycemicAnalysis } from "@shared/schema";
-import { storage } from "../storage";
+import { storage } from "../runtime-storage";
 import { savePromptHistory, extractTokenUsage, generateSessionId, type PromptHistoryContext } from "./prompt-history";
 
 // AI Provider SDKs initialization

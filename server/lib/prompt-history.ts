@@ -1,4 +1,4 @@
-import { storage } from "../storage";
+import { storage } from "../runtime-storage";
 import type { InsertPromptHistory } from "@shared/schema";
 
 export interface PromptHistoryContext {

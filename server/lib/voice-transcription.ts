@@ -1,5 +1,5 @@
 import { AssemblyAI } from 'assemblyai';
-import { storage } from '../storage';
+import { storage } from '../runtime-storage';
 
 export async function transcribeAudio(audioBuffer: Buffer): Promise<string> {
   try {
