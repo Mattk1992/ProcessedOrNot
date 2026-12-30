@@ -9,7 +9,6 @@ import {
   Globe, 
   Zap, 
   CheckCircle, 
-  Star,
   Users,
   User,
   TrendingUp,
@@ -92,7 +91,7 @@ export default function HomePage() {
     { icon: <Search className="w-6 h-6" />, value: "4M+", label: "Food Products" },
     { icon: <Brain className="w-6 h-6" />, value: "In-depth", label: "Product Analysis" },
     { icon: <Globe className="w-6 h-6" />, value: "10+", label: "Food Databases" },
-    { icon: <Star className="w-6 h-6" />, value: "4.8/5", label: "User Rating" }
+    { icon: <MessageCircle className="w-6 h-6" />, value: "7", label: "Languages" }
   ];
 
   const benefits = [
@@ -102,27 +101,6 @@ export default function HomePage() {
     "Get personalized dietary advice from our AI assistant",
     "Track your scanning history and build healthy habits",
     "Support for 7 languages with automatic detection"
-  ];
-
-  const testimonials = [
-    {
-      name: "Sarah Chen",
-      role: "Nutrition Enthusiast",
-      quote: "ProcessedOrNot has completely changed how I shop for groceries. The AI analysis is incredibly detailed and helps me understand exactly what I'm eating.",
-      rating: 5
-    },
-    {
-      name: "Michael Rodriguez",
-      role: "Health Coach",
-      quote: "I recommend this app to all my clients. The comprehensive database and instant scanning make it perfect for anyone serious about their nutrition.",
-      rating: 5
-    },
-    {
-      name: "Emma Thompson",
-      role: "Busy Parent",
-      quote: "Finally, an app that makes it easy to check if products are healthy for my family. The NutriBot is like having a nutritionist in my pocket.",
-      rating: 5
-    }
   ];
 
   return (
@@ -135,7 +113,7 @@ export default function HomePage() {
         
         <div className="max-w-7xl mx-auto relative z-10">
           <Badge variant="secondary" className="mb-8 text-sm font-medium px-4 py-2 bg-primary/10 text-primary border-primary/20">
-            🚀 Trusted by thousands - Web & Mobile Apps available
+            🚀 AI-powered food analysis
           </Badge>
           
           <h1 className="text-6xl md:text-8xl font-bold mb-8 bg-gradient-to-r from-primary via-blue-600 to-primary bg-clip-text text-transparent leading-tight">
@@ -236,7 +214,7 @@ export default function HomePage() {
                 Why Choose ProcessedOrNot?
               </h2>
               <p className="text-xl text-muted-foreground mb-10 leading-relaxed">
-                Join thousands of health-conscious individuals who trust our platform to make smarter food decisions. 
+                See what is in your food before you buy it, and make smarter food decisions. 
                 Powered by cutting-edge AI and backed by comprehensive nutritional science.
               </p>
               
@@ -340,47 +318,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-24 px-4 bg-gradient-to-br from-muted/30 to-background">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
-            <h2 className="text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
-              Trusted by Thousands
-            </h2>
-            <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Real stories from people who've transformed their relationship with food using ProcessedOrNot
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="group p-8 h-full bg-background/80 backdrop-blur-sm border-0 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 overflow-hidden relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <CardContent className="p-0 relative z-10">
-                  <div className="flex mb-6 justify-center">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="w-6 h-6 text-yellow-400 fill-current" />
-                    ))}
-                  </div>
-                  <blockquote className="text-muted-foreground mb-8 text-lg italic leading-relaxed group-hover:text-foreground transition-colors">
-                    "{testimonial.quote}"
-                  </blockquote>
-                  <div className="flex items-center justify-center">
-                    <div className="w-12 h-12 bg-gradient-to-br from-primary/10 to-blue-500/10 rounded-full flex items-center justify-center mr-4">
-                      <User className="w-6 h-6 text-primary" />
-                    </div>
-                    <div className="text-center">
-                      <div className="font-bold text-lg">{testimonial.name}</div>
-                      <div className="text-muted-foreground font-medium">{testimonial.role}</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA Section */}
       <section className="relative py-24 md:py-32 px-4 bg-gradient-to-br from-primary via-blue-600 to-primary text-white overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/90 to-blue-600/90"></div>
@@ -392,7 +329,7 @@ export default function HomePage() {
             Transform Your Food Journey
           </h2>
           <p className="text-xl md:text-2xl mb-12 opacity-95 max-w-3xl mx-auto leading-relaxed">
-            Join thousands of health-conscious individuals making smarter food decisions every day. 
+            Make smarter food decisions every day. 
             Your journey to food transparency starts with a single scan.
           </p>
           

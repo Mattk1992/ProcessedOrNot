@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { 
   Smartphone, 
   Download, 
-  Star, 
+  Database,
   Shield, 
   Zap, 
   Globe,
@@ -167,18 +167,18 @@ export default function AppsPage() {
         <div className="grid md:grid-cols-3 gap-8 mb-16">
           <Card className="p-6 text-center">
             <div className="flex justify-center mb-4">
-              <Star className="w-8 h-8 text-yellow-500" />
+              <Database className="w-8 h-8 text-yellow-500" />
             </div>
-            <div className="text-2xl font-bold mb-2">4.8/5</div>
-            <p className="text-muted-foreground">User Rating</p>
+            <div className="text-2xl font-bold mb-2">10+</div>
+            <p className="text-muted-foreground">Food Databases</p>
           </Card>
 
           <Card className="p-6 text-center">
             <div className="flex justify-center mb-4">
-              <Download className="w-8 h-8 text-blue-500" />
+              <Globe className="w-8 h-8 text-blue-500" />
             </div>
-            <div className="text-2xl font-bold mb-2">10K+</div>
-            <p className="text-muted-foreground">Downloads</p>
+            <div className="text-2xl font-bold mb-2">7</div>
+            <p className="text-muted-foreground">Languages</p>
           </Card>
 
           <Card className="p-6 text-center">
@@ -195,7 +195,7 @@ export default function AppsPage() {
           <Card className="p-8 bg-gradient-to-r from-primary/10 to-blue-500/10 border-primary/20 max-w-2xl mx-auto">
             <h3 className="text-2xl font-bold mb-4">Ready to start your nutrition journey?</h3>
             <p className="text-muted-foreground mb-6">
-              Join thousands of users making healthier choices with ProcessedOrNot Scanner.
+              Make healthier choices with ProcessedOrNot Scanner.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
