@@ -302,7 +302,7 @@ export default function SubscriptionPage() {
         <div className="text-center mt-16">
           <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 text-white">
             <h3 className="text-2xl font-bold mb-4">Ready to transform your nutrition journey?</h3>
-            <p className="mb-6 opacity-90">Join thousands of users making healthier choices with AI-powered insights.</p>
+            <p className="mb-6 opacity-90">Make healthier choices with AI-powered insights.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               {isAuthenticated ? (
                 <Link href="/nutri-dashboard">

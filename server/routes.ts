@@ -1733,8 +1733,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get search history statistics (must come before the :searchId route)
-  app.get("/api/search-history/stats", async (req, res) => {
+  // Get search history statistics (must come before the :searchId route).
+  // Admin only: the response includes other people's recent searches.
+  app.get("/api/search-history/stats", requireAdmin, async (req, res) => {
     try {
       const allHistory = await storage.getAllSearchHistory();
       const barcodeSearches = allHistory.filter(record => record.searchInputType === 'BarcodeInput');
