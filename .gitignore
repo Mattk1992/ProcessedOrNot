@@ -1,6 +1,21 @@
 node_modules
 dist
 .DS_Store
-server/public
-vite.config.ts.*
+site/server/public
+site/vite.config.ts.*
 *.tar.gz
+
+# Flutter (app/)
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/build/
+app/ios/Pods/
+app/ios/.symlinks/
+app/android/.gradle/
+app/android/local.properties
+app/**/*.iml
+
+# Local baseline logs
+baseline-npm-ci.log
+baseline-check.log

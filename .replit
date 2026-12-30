@@ -1,6 +1,6 @@
 modules = ["nodejs-20", "web", "postgresql-16", "python-base-3.13"]
-run = "npm run dev"
-hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
+run = "cd site && npm run dev"
+hidden = [".config", ".git", "site/generated-icon.png", "site/node_modules", "site/dist"]
 
 [nix]
 channel = "stable-24_05"
@@ -8,8 +8,8 @@ packages = ["jq"]
 
 [deployment]
 deploymentTarget = "autoscale"
-build = ["npm", "run", "build"]
-run = ["npm", "run", "start"]
+build = ["bash", "-c", "cd site && npm run build"]
+run = ["bash", "-c", "cd site && npm run start"]
 
 [[ports]]
 localPort = 5000
@@ -37,7 +37,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "npm run dev"
+args = "cd site && npm run dev"
 waitForPort = 5000
 
 [objectStorage]
