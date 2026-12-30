@@ -9,3 +9,9 @@ Environment: Windows, Node v24.22.3, off Replit.
 | `npm run build` | **NOT RUN** | Blocked by failed install |
 
 Post-restructure bar: same outcomes or better from `site/` (Replit deployment is the authoritative environment for green `npm ci`).
+
+## Post-restructure (`site/`)
+
+| Step | Result | Notes |
+|------|--------|-------|
+| `npm run check` (from `site/`) | **FAIL** | Same as pre-move: `tsc: command not found` (incomplete install off Replit) |

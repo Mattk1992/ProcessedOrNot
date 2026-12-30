@@ -2,8 +2,8 @@
 
 | Feature | Site behaviour | Site API (if any) | Access | Firebase / app integration | Priority | App status |
 |---------|----------------|-------------------|--------|---------------------------|----------|------------|
-| Auth register/login/logout | Email/username + password, session cookie | `POST /api/auth/register`, `login`, `logout` | Public | Firebase Auth email/password | P0 | **Planned** (port sprint-1) |
-| Session / me | Cookie session | `GET /api/auth/me` | User | Firebase Auth state + `users/{uid}` profile | P0 | Planned |
+| Auth register/login/logout | Email/username + password, session cookie | `POST /api/auth/register`, `login`, `logout` | Public | Firebase Auth email/password | P0 | **Done** (`app/` sprint-1 port + router) |
+| Session / me | Cookie session | `GET /api/auth/me` | User | Firebase Auth state + `users/{uid}` profile | P0 | **Done** (profile stream wired) |
 | Profile update | Form on profile pages | `PUT /api/auth/profile` | User | Firestore `users/{uid}` | P1 | Deferred |
 | Onboarding wizard | Multi-step after register | `POST /api/onboarding` | User | `users/{uid}/private/onboarding` | P1 | Deferred |
 | Barcode scan | Camera + lookup | `GET /api/products/:barcode` | Public* | Firestore `products/{barcode}` + CF cascade | P0 | Deferred |
@@ -21,8 +21,8 @@
 | Saved recipes | Save toggle | `POST /api/recipes/save` | Paid | `savedRecipes` + claim | P2 | Deferred |
 | Notifications | In-app list | `/api/notifications` | User | `users/{uid}/notifications` | P3 | Deferred |
 | Settings | Visibility, camera, speech | `/api/user/settings` | User | Firestore user prefs | P2 | Deferred |
-| Theme light/dark | CSS variables | n/a | Public | `shared/design/tokens.json` | P0 | Planned |
-| i18n (7 locales) | `LanguageContext` | n/a | Public | `shared/i18n` + Flutter gen-l10n/ARB | P0 | Planned |
+| Theme light/dark | CSS variables | n/a | Public | `shared/design/tokens.json` | P0 | **Done** (`AppTheme`) |
+| i18n (7 locales) | `LanguageContext` | n/a | Public | `shared/i18n` + Flutter gen-l10n/ARB | P0 | **Partial** (JSON exported; app wiring deferred) |
 | Admin panel | 8+ admin routes | `/api/admin/*` | Admin | **Out of scope** | — | N/A |
 | Account type tester | `PUT /api/auth/account-type` | same | User | **Never in app** | — | N/A |
 | Debug glycemic | Unauthenticated AI | `/api/debug/glycemic*` | None | **Never in app** | — | N/A |
