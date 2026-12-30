@@ -1,0 +1,152 @@
+openapi: 3.0.3
+info:
+  title: ProcessedOrNot HTTP API (reference)
+  description: |
+    Contracts for the **site** Express server. The Flutter app targets **Firebase**
+    (Auth/Firestore/Functions) and does not call admin, debug, or account-type routes.
+    Paths marked `x-flutter: false` are web-only or forbidden in mobile.
+  version: 1.0.0
+servers:
+  - url: https://processedornot.com
+  - url: http://localhost:5000
+tags:
+  - name: auth
+  - name: products
+  - name: nutrition
+  - name: nutribot
+  - name: admin
+paths:
+  /api/auth/register:
+    post:
+      tags: [auth]
+      summary: Register user
+      x-flutter: false
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, email, password]
+              properties:
+                username: { type: string }
+                email: { type: string, format: email }
+                password: { type: string }
+                firstName: { type: string }
+                lastName: { type: string }
+                timezone: { type: string }
+                language: { type: string }
+      responses:
+        "200":
+          description: Registered; session cookie set
+  /api/auth/login:
+    post:
+      tags: [auth]
+      x-flutter: false
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string }
+                password: { type: string }
+                keepLoggedIn: { type: boolean }
+      responses:
+        "200": { description: Logged in }
+  /api/auth/me:
+    get:
+      tags: [auth]
+      x-flutter: false
+      responses:
+        "200": { description: Current user }
+  /api/auth/account-type:
+    put:
+      tags: [auth]
+      x-flutter: forbidden
+      responses:
+        "200": { description: Do not use in mobile clients }
+  /api/products/{barcode}:
+    get:
+      tags: [products]
+      x-flutter: reference
+      parameters:
+        - name: barcode
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Product document }
+        "404": { description: Not found }
+  /api/products/search:
+    post:
+      tags: [products]
+      x-flutter: reference
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                query: { type: string }
+      responses:
+        "200": { description: Search results }
+  /api/products/{barcode}/analysis:
+    get:
+      tags: [products]
+      x-flutter: reference
+      parameters:
+        - name: barcode
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Processing analysis (0–10 score) }
+  /api/nutrition/diary:
+    get:
+      tags: [nutrition]
+      x-flutter: reference
+      parameters:
+        - name: date
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        "200": { description: Diary entries for date }
+    post:
+      tags: [nutrition]
+      x-flutter: reference
+      responses:
+        "200": { description: Entry created }
+  /api/nutrition-diary:
+    post:
+      tags: [nutrition]
+      description: Legacy quick-add path used from product results UI
+      x-flutter: reference
+      responses:
+        "200": { description: Entry created }
+  /api/nutribot/chat:
+    post:
+      tags: [nutribot]
+      x-flutter: reference
+      responses:
+        "200": { description: Assistant reply }
+  /api/voice/transcribe:
+    post:
+      tags: [products]
+      x-flutter: reference
+      responses:
+        "200": { description: Transcript text }
+  /api/debug/glycemic:
+    post:
+      tags: [admin]
+      x-flutter: forbidden
+      responses:
+        "200": { description: Unauthenticated — remove or protect on server }
+  /api/admin/users:
+    get:
+      tags: [admin]
+      x-flutter: forbidden
+      responses:
+        "200": { description: Admin only }
